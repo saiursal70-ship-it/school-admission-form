@@ -6,6 +6,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
 
     sheet.appendRow([
+      data.enquiryTakenBy || "",
       data.timestamp || new Date(),
       data.parentName || "",
       data.mobile || "",
@@ -17,8 +18,7 @@ function doPost(e) {
       data.previousSchool || "",
       data.address || "",
       data.hearAbout || "",
-      data.visitSchool || "",
-      data.enquiryTakenBy || ""
+      data.visitSchool || ""
     ]);
 
     return ContentService
