@@ -17,7 +17,8 @@ function doPost(e) {
       data.previousSchool || "",
       data.address || "",
       data.hearAbout || "",
-      data.visitSchool || ""
+      data.visitSchool || "",
+      data.enquiryTakenBy || ""
     ]);
 
     return ContentService
