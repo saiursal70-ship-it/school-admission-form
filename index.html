@@ -261,6 +261,11 @@
       </div>
 
       <form id="admissionForm">
+        <div class="field">
+          <label class="field-label" for="enquiryTakenBy">Admission Enquiry Taken By</label>
+          <input type="text" id="enquiryTakenBy" name="enquiryTakenBy" placeholder="Enter name of staff / counselor" />
+        </div>
+
         <div class="section-title">Parent / Guardian Details</div>
 
         <div class="field">
@@ -443,6 +448,7 @@
       const data = new FormData(form);
       const record = {
         timestamp: new Date().toLocaleString(),
+        enquiryTakenBy: (data.get("enquiryTakenBy") || "").trim(),
         parentName: data.get("parentName").trim(),
         mobile: data.get("mobile").trim(),
         whatsapp: data.get("whatsapp").trim(),
