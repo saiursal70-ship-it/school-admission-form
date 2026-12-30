@@ -122,17 +122,6 @@
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
     }
 
-    .checkbox-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-    }
-
     .radio-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -260,36 +249,26 @@
           <input type="text" id="parentName" name="parentName" placeholder="Enter parent's full name" />
         </div>
 
-        <div class="grid-2">
-          <div class="field">
-            <label class="field-label" for="mobile">2. Parent's Mobile Number</label>
-            <input type="tel" id="mobile" name="mobile" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" />
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="whatsapp">3. WhatsApp Number</label>
-            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" />
-            <label class="checkbox-inline">
-              <input type="checkbox" id="sameAsMobile" /> Same as Mobile Number
-            </label>
-          </div>
+        <div class="field">
+          <label class="field-label" for="mobile">2. Parent's Mobile Number</label>
+          <input type="tel" id="mobile" name="mobile" placeholder="e.g. 9876543210" pattern="[0-9+\-\s]{10,15}" />
         </div>
 
         <div class="section-title">Student Details</div>
 
         <div class="field">
-          <label class="field-label" for="studentName">4. Student's Full Name</label>
+          <label class="field-label" for="studentName">3. Student's Full Name</label>
           <input type="text" id="studentName" name="studentName" placeholder="Enter student's full name" />
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label class="field-label" for="studentAge">5. Student's Age</label>
+            <label class="field-label" for="studentAge">4. Student's Age</label>
             <input type="text" id="studentAge" name="studentAge" placeholder="Enter student's age" />
           </div>
 
           <div class="field">
-            <label class="field-label">6. Gender</label>
+            <label class="field-label">5. Gender</label>
             <div class="radio-grid">
               <label class="radio-card">
                 <input type="radio" name="gender" value="Male" />
@@ -305,7 +284,7 @@
 
         <div class="grid-2">
           <div class="field">
-            <label class="field-label" for="admissionClass">7. Class Seeking Admission For</label>
+            <label class="field-label" for="admissionClass">6. Class Seeking Admission For</label>
             <select id="admissionClass" name="admissionClass">
               <option value="" selected>Select class</option>
               <option value="Nursery">Nursery</option>
@@ -322,7 +301,7 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="previousSchool">8. Previous School Name (If Applicable)</label>
+            <label class="field-label" for="previousSchool">7. Previous School Name (If Applicable)</label>
             <input type="text" id="previousSchool" name="previousSchool" placeholder="Optional" />
           </div>
         </div>
@@ -330,7 +309,7 @@
         <div class="section-title">Additional Information</div>
 
         <div class="field">
-          <label class="field-label">9. How Did You Hear About Our School?</label>
+          <label class="field-label">8. How Did You Hear About Our School?</label>
           <div class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="hearAbout" value="Friends / Relatives" />
@@ -360,7 +339,7 @@
         </div>
 
         <div class="field">
-          <label class="field-label">10. Would You Like to Visit Our School?</label>
+          <label class="field-label">9. Would You Like to Visit Our School?</label>
           <div class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="visitSchool" value="Yes" />
@@ -388,9 +367,6 @@
     const STORAGE_KEY_URL = "school_admission_script_url_v1";
 
     const form = document.getElementById("admissionForm");
-    const mobileInput = document.getElementById("mobile");
-    const whatsappInput = document.getElementById("whatsapp");
-    const sameAsMobile = document.getElementById("sameAsMobile");
     const submitBtn = document.getElementById("submitBtn");
     const statusBanner = document.getElementById("statusBanner");
 
@@ -405,18 +381,6 @@
         return [];
       }
     }
-
-    sameAsMobile.addEventListener("change", () => {
-      if (sameAsMobile.checked) {
-        whatsappInput.value = mobileInput.value;
-      }
-    });
-
-    mobileInput.addEventListener("input", () => {
-      if (sameAsMobile.checked) {
-        whatsappInput.value = mobileInput.value;
-      }
-    });
 
     function showBanner(type, message) {
       statusBanner.className = `status-banner ${type}`;
@@ -435,7 +399,6 @@
         enquiryTakenBy: (data.get("enquiryTakenBy") || "").trim(),
         parentName: (data.get("parentName") || "").trim(),
         mobile: (data.get("mobile") || "").trim(),
-        whatsapp: (data.get("whatsapp") || "").trim(),
         studentName: (data.get("studentName") || "").trim(),
         // Sent as "dob" so the currently deployed Code.gs saves it into the existing column without redeploying
         dob: (data.get("studentAge") || "").trim(),
