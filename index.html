@@ -103,7 +103,8 @@
     input[type="text"],
     input[type="tel"],
     input[type="url"],
-    select {
+    select,
+    textarea {
       width: 100%;
       padding: 10px 13px;
       border: 1.5px solid var(--border);
@@ -116,10 +117,16 @@
     }
 
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
     }
 
     .radio-grid {
@@ -306,10 +313,15 @@
           </div>
         </div>
 
+        <div class="field">
+          <label class="field-label" for="address">8. Residential Address / Area</label>
+          <textarea id="address" name="address" placeholder="Enter residential address or area"></textarea>
+        </div>
+
         <div class="section-title">Additional Information</div>
 
         <div class="field">
-          <label class="field-label">8. How Did You Hear About Our School?</label>
+          <label class="field-label">9. How Did You Hear About Our School?</label>
           <div class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="hearAbout" value="Friends / Relatives" />
@@ -339,7 +351,7 @@
         </div>
 
         <div class="field">
-          <label class="field-label">9. Would You Like to Visit Our School?</label>
+          <label class="field-label">10. Would You Like to Visit Our School?</label>
           <div class="radio-grid">
             <label class="radio-card">
               <input type="radio" name="visitSchool" value="Yes" />
@@ -405,6 +417,7 @@
         gender: data.get("gender") || "",
         admissionClass: data.get("admissionClass") || "",
         previousSchool: (data.get("previousSchool") || "").trim(),
+        address: (data.get("address") || "").trim(),
         hearAbout: data.get("hearAbout") || "",
         visitSchool: data.get("visitSchool") || ""
       };
